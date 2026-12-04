@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Legal logic lives in `src/domain/` as pure functions (`engine.ts`, `extract.ts`) with tests in `src/test/engine.test.ts`; UI never computes risk, status or evidence itself. Why: the legal safety rules must be testable in one place.
+- Evidence is shown only via `findEvidence` (text from a document the user uploaded, matched by jurisdiction, instrument and clause heading); otherwise render `SOURCE_NOT_FOUND`. Catalogue entries are paraphrases, never quotations. Why: no invented citations.
+- Deadline conflicts resolve through `strictestDeadline`; never write a resolution that lengthens a deadline or narrows an erasure right. Why: mandatory statutory rights.
+- Workspace state (documents, analyses, amendments, settings) is in-memory in `src/state/store.tsx`; seed data uses fixed timestamps so server and browser renders match. Why: no backend yet.
+- Shared page pieces come from `src/components/lex/kit.tsx`; colours come from tokens in `src/styles.css` (single dark theme). Why: one consistent look.
+- PDF text is read in the browser by `src/domain/read-file.ts` (pdfjs-dist, dynamically imported inside the handler). Why: pdfjs cannot load during server rendering.

@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AmendmentSimulatorRouteImport } from './routes/amendment-simulator'
+import { Route as ComplianceReportsRouteImport } from './routes/compliance-reports'
+import { Route as ConflictMatrixRouteImport } from './routes/conflict-matrix'
+import { Route as ProductAnalyzerRouteImport } from './routes/product-analyzer'
+import { Route as RegulatoryLibraryRouteImport } from './routes/regulatory-library'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SolutionArchitectRouteImport } from './routes/solution-architect'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AmendmentSimulatorRoute = AmendmentSimulatorRouteImport.update({
+  id: '/amendment-simulator',
+  path: '/amendment-simulator',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComplianceReportsRoute = ComplianceReportsRouteImport.update({
+  id: '/compliance-reports',
+  path: '/compliance-reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConflictMatrixRoute = ConflictMatrixRouteImport.update({
+  id: '/conflict-matrix',
+  path: '/conflict-matrix',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductAnalyzerRoute = ProductAnalyzerRouteImport.update({
+  id: '/product-analyzer',
+  path: '/product-analyzer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegulatoryLibraryRoute = RegulatoryLibraryRouteImport.update({
+  id: '/regulatory-library',
+  path: '/regulatory-library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionArchitectRoute = SolutionArchitectRouteImport.update({
+  id: '/solution-architect',
+  path: '/solution-architect',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/amendment-simulator': typeof AmendmentSimulatorRoute
+  '/compliance-reports': typeof ComplianceReportsRoute
+  '/conflict-matrix': typeof ConflictMatrixRoute
+  '/product-analyzer': typeof ProductAnalyzerRoute
+  '/regulatory-library': typeof RegulatoryLibraryRoute
+  '/settings': typeof SettingsRoute
+  '/solution-architect': typeof SolutionArchitectRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/amendment-simulator': typeof AmendmentSimulatorRoute
+  '/compliance-reports': typeof ComplianceReportsRoute
+  '/conflict-matrix': typeof ConflictMatrixRoute
+  '/product-analyzer': typeof ProductAnalyzerRoute
+  '/regulatory-library': typeof RegulatoryLibraryRoute
+  '/settings': typeof SettingsRoute
+  '/solution-architect': typeof SolutionArchitectRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/amendment-simulator': typeof AmendmentSimulatorRoute
+  '/compliance-reports': typeof ComplianceReportsRoute
+  '/conflict-matrix': typeof ConflictMatrixRoute
+  '/product-analyzer': typeof ProductAnalyzerRoute
+  '/regulatory-library': typeof RegulatoryLibraryRoute
+  '/settings': typeof SettingsRoute
+  '/solution-architect': typeof SolutionArchitectRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/amendment-simulator'
+    | '/compliance-reports'
+    | '/conflict-matrix'
+    | '/product-analyzer'
+    | '/regulatory-library'
+    | '/settings'
+    | '/solution-architect'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/amendment-simulator'
+    | '/compliance-reports'
+    | '/conflict-matrix'
+    | '/product-analyzer'
+    | '/regulatory-library'
+    | '/settings'
+    | '/solution-architect'
+  id:
+    | '__root__'
+    | '/'
+    | '/amendment-simulator'
+    | '/compliance-reports'
+    | '/conflict-matrix'
+    | '/product-analyzer'
+    | '/regulatory-library'
+    | '/settings'
+    | '/solution-architect'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AmendmentSimulatorRoute: typeof AmendmentSimulatorRoute
+  ComplianceReportsRoute: typeof ComplianceReportsRoute
+  ConflictMatrixRoute: typeof ConflictMatrixRoute
+  ProductAnalyzerRoute: typeof ProductAnalyzerRoute
+  RegulatoryLibraryRoute: typeof RegulatoryLibraryRoute
+  SettingsRoute: typeof SettingsRoute
+  SolutionArchitectRoute: typeof SolutionArchitectRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/amendment-simulator': {
+      id: '/amendment-simulator'
+      path: '/amendment-simulator'
+      fullPath: '/amendment-simulator'
+      preLoaderRoute: typeof AmendmentSimulatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compliance-reports': {
+      id: '/compliance-reports'
+      path: '/compliance-reports'
+      fullPath: '/compliance-reports'
+      preLoaderRoute: typeof ComplianceReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conflict-matrix': {
+      id: '/conflict-matrix'
+      path: '/conflict-matrix'
+      fullPath: '/conflict-matrix'
+      preLoaderRoute: typeof ConflictMatrixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/product-analyzer': {
+      id: '/product-analyzer'
+      path: '/product-analyzer'
+      fullPath: '/product-analyzer'
+      preLoaderRoute: typeof ProductAnalyzerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/regulatory-library': {
+      id: '/regulatory-library'
+      path: '/regulatory-library'
+      fullPath: '/regulatory-library'
+      preLoaderRoute: typeof RegulatoryLibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solution-architect': {
+      id: '/solution-architect'
+      path: '/solution-architect'
+      fullPath: '/solution-architect'
+      preLoaderRoute: typeof SolutionArchitectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AmendmentSimulatorRoute: AmendmentSimulatorRoute,
+  ComplianceReportsRoute: ComplianceReportsRoute,
+  ConflictMatrixRoute: ConflictMatrixRoute,
+  ProductAnalyzerRoute: ProductAnalyzerRoute,
+  RegulatoryLibraryRoute: RegulatoryLibraryRoute,
+  SettingsRoute: SettingsRoute,
+  SolutionArchitectRoute: SolutionArchitectRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
